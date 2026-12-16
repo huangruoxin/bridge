@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搭桥过汽车 · 物理搭桥小游戏</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>搭桥过汽车</h1>
+      <p class="subtitle">用有限的积木搭一座桥，让小汽车安全开到对岸。</p>
+    </header>
+
+    <section class="status-bar" aria-label="游戏状态">
+      <span id="hud-level" class="hud-chip">第 1 关 · 窄沟</span>
+      <span id="hud-materials" class="hud-chip">路面块 6 / 6 · 支撑杆 2 / 2</span>
+      <span id="hud-timer" class="hud-chip">时间 0.0s</span>
+    </section>
+
+    <p id="game-help" class="help-text">
+      选择积木后在画面中按住拖动即可放置；从锚点或已有积木端点起笔可接着搭建，
+      抓住积木中段可移动。删除方式：右键、选中后按 Delete，或触屏长按积木（也可选中后点「删除」按钮）；R 或「旋转」按钮旋转。
+      键盘操作：Tab 聚焦画面后，方向键以 40px 步长移动光标、Shift+方向键以 8px 微调，
+      回车设置起点与终点、Esc 取消；R 旋转、Delete 删除、Ctrl+Z 撤销、空格发车。快捷键在画布聚焦或页面空白处生效，不会拦截 Ctrl/Cmd+R 刷新。
+    </p>
+
+    <div class="stage">
+      <canvas id="game-canvas" role="application" tabindex="0"
+              aria-roledescription="可编辑的搭桥画布"
+              aria-label="搭桥游戏画面，方向键移动光标，Shift 加方向键微调，回车设置起点和终点"
+              aria-describedby="game-help canvas-summary" width="960" height="540"></canvas>
+      <p class="sr-only" id="canvas-summary">
+        侧视画面显示河流两岸、固定锚点与玩家搭建的桥。汽车从左侧出发，抵达右侧旗帜区域即过关。
+        详细状态请查看关卡、材料与时间提示，以及游戏状态播报区域。
+      </p>
+    </div>
+
+    <section class="toolbar" aria-label="搭建工具">
+      <fieldset class="tool-group">
+        <legend class="sr-only">选择积木类型</legend>
+        <label class="tool-choice">
+          <input type="radio" id="tool-road" name="tool" value="road" checked>
+          <span>路面块 <small>可行驶</small></span>
+        </label>
+        <label class="tool-choice">
+          <input type="radio" id="tool-support" name="tool" value="support">
+          <span>支撑杆 <small>加固用</small></span>
+        </label>
+      </fieldset>
+
+      <div class="button-group">
+        <button type="button" id="btn-rotate" aria-label="旋转选中的积木，快捷键 R">旋转 (R)</button>
+        <button type="button" id="btn-delete" aria-label="删除选中的积木，快捷键 Delete">删除</button>
+        <button type="button" id="btn-undo" aria-label="撤销上一步操作，快捷键 Ctrl+Z">撤销</button>
+        <button type="button" id="btn-reset" aria-label="重来：清空积木并重新开始本关">重来</button>
+        <button type="button" id="btn-start" class="primary" aria-label="发车：开始物理模拟，快捷键空格">发车</button>
+        <button type="button" id="btn-next" class="primary" hidden aria-label="进入下一关">下一关</button>
+      </div>
+    </section>
+
+    <section id="result-panel" class="result-panel" role="status" aria-live="polite" hidden>
+      <h2 id="result-title" class="result-title">过关！</h2>
+      <p id="result-reason" class="result-reason">汽车安全抵达对岸。</p>
+    </section>
+
+    <p id="status-live" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="src/config.js"></script>
+  <script src="src/physics.js"></script>
+  <script src="src/game.js"></script>
+  <script src="src/ui.js"></script>
+</body>
+</html>
